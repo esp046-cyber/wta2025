@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WTA Top 100 Rankings - December 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #5e2a84 0%, #8b3a9e 100%);
+            color: #fff;
+            padding: 1%;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 1%;
+            border-radius: 8px;
+            margin-bottom: 1%;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 3px;
+        }
+        
+        .rankings-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .player-row {
+            display: flex;
+            align-items: center;
+            padding: 10px 1%;
+            border-bottom: 1px solid rgba(94, 42, 132, 0.1);
+            transition: background 0.2s;
+        }
+        
+        .player-row:active {
+            background: rgba(94, 42, 132, 0.1);
+        }
+        
+        .player-row:last-child {
+            border-bottom: none;
+        }
+        
+        .rank {
+            font-size: 15px;
+            font-weight: 700;
+            color: #5e2a84;
+            min-width: 35px;
+            text-align: center;
+        }
+        
+        .top3 .rank {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 17px;
+        }
+        
+        .flag {
+            font-size: 18px;
+            margin: 0 6px;
+        }
+        
+        .player-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .player-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .player-details {
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+        }
+        
+        .points {
+            font-size: 13px;
+            font-weight: 700;
+            color: #5e2a84;
+            margin-left: 8px;
+            white-space: nowrap;
+        }
+        
+        .age {
+            color: #999;
+            font-size: 10px;
+        }
+        
+        .load-more {
+            text-align: center;
+            padding: 15px;
+            background: rgba(94, 42, 132, 0.05);
+            cursor: pointer;
+            color: #5e2a84;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        
+        .load-more:active {
+            background: rgba(94, 42, 132, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎾 WTA Top 100 Rankings</h1>
+        <div class="subtitle">Updated December 2025</div>
+    </div>
+    
+    <div class="rankings-container" id="rankingsContainer"></div>
+
+    <script>
+        const rankings = [
+            { rank: 1, name: "Aryna Sabalenka", country: "BLR", flag: "🇧🇾", age: 27, points: "10,870" },
+            { rank: 2, name: "Iga Swiatek", country: "POL", flag: "🇵🇱", age: 24, points: "8,395" },
+            { rank: 3, name: "Coco Gauff", country: "USA", flag: "🇺🇸", age: 21, points: "6,763" },
+            { rank: 4, name: "Amanda Anisimova", country: "USA", flag: "🇺🇸", age: 24, points: "6,287" },
+            { rank: 5, name: "Elena Rybakina", country: "KAZ", flag: "🇰🇿", age: 26, points: "5,850" },
+            { rank: 6, name: "Jessica Pegula", country: "USA", flag: "🇺🇸", age: 31, points: "5,583" },
+            { rank: 7, name: "Madison Keys", country: "USA", flag: "🇺🇸", age: 30, points: "4,335" },
+            { rank: 8, name: "Jasmine Paolini", country: "ITA", flag: "🇮🇹", age: 29, points: "4,325" },
+            { rank: 9, name: "Mirra Andreeva", country: "RUS", flag: "🇷🇺", age: 18, points: "4,319" },
+            { rank: 10, name: "Ekaterina Alexandrova", country: "RUS", flag: "🇷🇺", age: 31, points: "3,375" },
+            { rank: 11, name: "Belinda Bencic", country: "SUI", flag: "🇨🇭", age: 28, points: "3,119" },
+            { rank: 12, name: "Clara Tauson", country: "DEN", flag: "🇩🇰", age: 22, points: "2,770" },
+            { rank: 13, name: "Linda Noskova", country: "CZE", flag: "🇨🇿", age: 21, points: "2,641" },
+            { rank: 14, name: "Elina Svitolina", country: "UKR", flag: "🇺🇦", age: 31, points: "2,606" },
+            { rank: 15, name: "Emma Navarro", country: "USA", flag: "🇺🇸", age: 24, points: "2,515" },
+            { rank: 16, name: "Naomi Osaka", country: "JPN", flag: "🇯🇵", age: 28, points: "2,487" },
+            { rank: 17, name: "Liudmila Samsonova", country: "RUS", flag: "🇷🇺", age: 27, points: "2,209" },
+            { rank: 18, name: "Victoria Mboko", country: "CAN", flag: "🇨🇦", age: 19, points: "2,157" },
+            { rank: 19, name: "Karolina Muchova", country: "CZE", flag: "🇨🇿", age: 29, points: "1,996" },
+            { rank: 20, name: "Elise Mertens", country: "BEL", flag: "🇧🇪", age: 30, points: "1,969" },
+            { rank: 21, name: "Diana Shnaider", country: "RUS", flag: "🇷🇺", age: 21, points: "1,866" },
+            { rank: 22, name: "Leylah Fernandez", country: "CAN", flag: "🇨🇦", age: 23, points: "1,821" },
+            { rank: 23, name: "Jelena Ostapenko", country: "LAT", flag: "🇱🇻", age: 28, points: "1,800" },
+            { rank: 24, name: "Qinwen Zheng", country: "CHN", flag: "🇨🇳", age: 23, points: "1,728" },
+            { rank: 25, name: "Paula Badosa", country: "ESP", flag: "🇪🇸", age: 28, points: "1,676" },
+            { rank: 26, name: "Marta Kostyuk", country: "UKR", flag: "🇺🇦", age: 23, points: "1,659" },
+            { rank: 27, name: "Dayana Yastremska", country: "UKR", flag: "🇺🇦", age: 25, points: "1,604" },
+            { rank: 28, name: "Sofia Kenin", country: "USA", flag: "🇺🇸", age: 27, points: "1,589" },
+            { rank: 29, name: "Emma Raducanu", country: "GBR", flag: "🇬🇧", age: 23, points: "1,563" },
+            { rank: 30, name: "Veronika Kudermetova", country: "RUS", flag: "🇷🇺", age: 28, points: "1,558" },
+            { rank: 31, name: "Mccartney Kessler", country: "USA", flag: "🇺🇸", age: 26, points: "1,558" },
+            { rank: 32, name: "Maya Joint", country: "AUS", flag: "🇦🇺", age: 19, points: "1,539" },
+            { rank: 33, name: "Anna Kalinskaya", country: "RUS", flag: "🇷🇺", age: 27, points: "1,461" },
+            { rank: 34, name: "Marketa Vondrousova", country: "CZE", flag: "🇨🇿", age: 26, points: "1,445" },
+            { rank: 35, name: "Iva Jovic", country: "USA", flag: "🇺🇸", age: 18, points: "1,423" },
+            { rank: 36, name: "Lois Boisson", country: "FRA", flag: "🇫🇷", age: 22, points: "1,351" },
+            { rank: 37, name: "Daria Kasatkina", country: "RUS", flag: "🇷🇺", age: 28, points: "1,334" },
+            { rank: 38, name: "Ann Li", country: "USA", flag: "🇺🇸", age: 25, points: "1,334" },
+            { rank: 39, name: "Jaqueline Cristian", country: "ROU", flag: "🇷🇴", age: 27, points: "1,324" },
+            { rank: 40, name: "Eva Lys", country: "GER", flag: "🇩🇪", age: 23, points: "1,291" },
+            { rank: 41, name: "Jessica Bouzas Maneiro", country: "ESP", flag: "🇪🇸", age: 23, points: "1,262" },
+            { rank: 42, name: "Marie Bouzkova", country: "CZE", flag: "🇨🇿", age: 27, points: "1,260" },
+            { rank: 43, name: "Sorana Cirstea", country: "ROU", flag: "🇷🇴", age: 35, points: "1,243" },
+            { rank: 44, name: "Ashlyn Krueger", country: "USA", flag: "🇺🇸", age: 21, points: "1,229" },
+            { rank: 45, name: "Tatjana Maria", country: "GER", flag: "🇩🇪", age: 38, points: "1,229" },
+            { rank: 46, name: "Laura Siegemund", country: "GER", flag: "🇩🇪", age: 37, points: "1,214" },
+            { rank: 47, name: "Anastasia Pavlyuchenkova", country: "RUS", flag: "🇷🇺", age: 34, points: "1,184" },
+            { rank: 48, name: "Katerina Siniakova", country: "CZE", flag: "🇨🇿", age: 29, points: "1,172" },
+            { rank: 49, name: "Emiliana Arango", country: "COL", flag: "🇨🇴", age: 25, points: "1,161" },
+            { rank: 50, name: "Anastasia Potapova", country: "AUT", flag: "🇦🇹", age: 24, points: "1,131" },
+            { rank: 51, name: "Yulia Putintseva", country: "KAZ", flag: "🇰🇿", age: 30, points: "1,115" },
+            { rank: 52, name: "Diane Parry", country: "FRA", flag: "🇫🇷", age: 22, points: "1,113" },
+            { rank: 53, name: "Danielle Collins", country: "USA", flag: "🇺🇸", age: 31, points: "1,103" },
+            { rank: 54, name: "Magdalena Frech", country: "POL", flag: "🇵🇱", age: 27, points: "1,095" },
+            { rank: 55, name: "Hailey Baptiste", country: "USA", flag: "🇺🇸", age: 23, points: "1,083" },
+            { rank: 56, name: "Maria Sakkari", country: "GRE", flag: "🇬🇷", age: 30, points: "1,066" },
+            { rank: 57, name: "Sonay Kartal", country: "GBR", flag: "🇬🇧", age: 23, points: "1,053" },
+            { rank: 58, name: "Magda Linette", country: "POL", flag: "🇵🇱", age: 33, points: "1,047" },
+            { rank: 59, name: "Sara Errani", country: "ITA", flag: "🇮🇹", age: 38, points: "1,045" },
+            { rank: 60, name: "Viktoriya Tomova", country: "BUL", flag: "🇧🇬", age: 30, points: "1,041" },
+            { rank: 61, name: "Alycia Parks", country: "USA", flag: "🇺🇸", age: 24, points: "1,034" },
+            { rank: 62, name: "Nadia Podoroska", country: "ARG", flag: "🇦🇷", age: 28, points: "1,010" },
+            { rank: 63, name: "Camila Osorio", country: "COL", flag: "🇨🇴", age: 23, points: "981" },
+            { rank: 64, name: "Sloane Stephens", country: "USA", flag: "🇺🇸", age: 32, points: "975" },
+            { rank: 65, name: "Xiyu Wang", country: "CHN", flag: "🇨🇳", age: 24, points: "966" },
+            { rank: 66, name: "Alize Cornet", country: "FRA", flag: "🇫🇷", age: 35, points: "942" },
+            { rank: 67, name: "Barbora Krejcikova", country: "CZE", flag: "🇨🇿", age: 29, points: "933" },
+            { rank: 68, name: "Katie Volynets", country: "USA", flag: "🇺🇸", age: 23, points: "912" },
+            { rank: 69, name: "Tereza Valentova", country: "CZE", flag: "🇨🇿", age: 19, points: "895" },
+            { rank: 70, name: "Olivia Gadecki", country: "AUS", flag: "🇦🇺", age: 23, points: "882" },
+            { rank: 71, name: "Marina Stakusic", country: "CAN", flag: "🇨🇦", age: 20, points: "875" },
+            { rank: 72, name: "Bernarda Pera", country: "USA", flag: "🇺🇸", age: 30, points: "871" },
+            { rank: 73, name: "Rebecca Sramkova", country: "SVK", flag: "🇸🇰", age: 28, points: "862" },
+            { rank: 74, name: "Ajla Tomljanovic", country: "AUS", flag: "🇦🇺", age: 32, points: "857" },
+            { rank: 75, name: "Greet Minnen", country: "BEL", flag: "🇧🇪", age: 28, points: "849" },
+            { rank: 76, name: "Peyton Stearns", country: "USA", flag: "🇺🇸", age: 23, points: "842" },
+            { rank: 77, name: "Camila Giorgi", country: "ITA", flag: "🇮🇹", age: 33, points: "831" },
+            { rank: 78, name: "Alexandra Eala", country: "PHI", flag: "🇵🇭", age: 20, points: "823" },
+            { rank: 79, name: "Harriet Dart", country: "GBR", flag: "🇬🇧", age: 29, points: "814" },
+            { rank: 80, name: "Arantxa Rus", country: "NED", flag: "🇳🇱", age: 34, points: "808" },
+            { rank: 81, name: "Caty McNally", country: "USA", flag: "🇺🇸", age: 24, points: "798" },
+            { rank: 82, name: "Wang Yafan", country: "CHN", flag: "🇨🇳", age: 31, points: "790" },
+            { rank: 83, name: "Julia Grabher", country: "AUT", flag: "🇦🇹", age: 28, points: "781" },
+            { rank: 84, name: "Janice Tjen", country: "INA", flag: "🇮🇩", age: 26, points: "776" },
+            { rank: 85, name: "Zeynep Sonmez", country: "TUR", flag: "🇹🇷", age: 25, points: "771" },
+            { rank: 86, name: "Erika Andreeva", country: "RUS", flag: "🇷🇺", age: 21, points: "766" },
+            { rank: 87, name: "Caroline Garcia", country: "FRA", flag: "🇫🇷", age: 31, points: "760" },
+            { rank: 88, name: "Daria Saville", country: "AUS", flag: "🇦🇺", age: 31, points: "758" },
+            { rank: 89, name: "Xinyu Gao", country: "CHN", flag: "🇨🇳", age: 20, points: "755" },
+            { rank: 90, name: "Moyuka Uchijima", country: "JPN", flag: "🇯🇵", age: 26, points: "751" },
+            { rank: 91, name: "Nuria Parrizas Diaz", country: "ESP", flag: "🇪🇸", age: 34, points: "748" },
+            { rank: 92, name: "Kaja Juvan", country: "SLO", flag: "🇸🇮", age: 24, points: "746" },
+            { rank: 93, name: "Lucia Bronzetti", country: "ITA", flag: "🇮🇹", age: 26, points: "745" },
+            { rank: 94, name: "Tamara Korpatsch", country: "GER", flag: "🇩🇪", age: 30, points: "744" },
+            { rank: 95, name: "Katie Boulter", country: "GBR", flag: "🇬🇧", age: 28, points: "744" },
+            { rank: 96, name: "Anastasia Zakharova", country: "RUS", flag: "🇷🇺", age: 24, points: "741" },
+            { rank: 97, name: "Zhang Shuai", country: "CHN", flag: "🇨🇳", age: 36, points: "738" },
+            { rank: 98, name: "Yuan Yue", country: "CHN", flag: "🇨🇳", age: 26, points: "735" },
+            { rank: 99, name: "Priscilla Hon", country: "AUS", flag: "🇦🇺", age: 27, points: "720" },
+            { rank: 100, name: "Sinja Kraus", country: "AUT", flag: "🇦🇹", age: 24, points: "709" }
+        ];
+
+        let currentDisplay = 20;
+        
+        function renderRankings() {
+            const container = document.getElementById('rankingsContainer');
+            container.innerHTML = '';
+            
+            const playersToShow = rankings.slice(0, currentDisplay);
+            
+            playersToShow.forEach(player => {
+                const row = document.createElement('div');
+                row.className = 'player-row' + (player.rank <= 3 ? ' top3' : '');
+                
+                row.innerHTML = `
+                    <div class="rank">${player.rank}</div>
+                    <div class="flag">${player.flag}</div>
+                    <div class="player-info">
+                        <div class="player-name">${player.name}</div>
+                        <div class="player-details">
+                            <span class="age">${player.country} • ${player.age} years</span>
+                        </div>
+                    </div>
+                    <div class="points">${player.points}</div>
+                `;
+                
+                container.appendChild(row);
+            });
+            
+            if (currentDisplay < rankings.length) {
+                const loadMore = document.createElement('div');
+                loadMore.className = 'load-more';
+                loadMore.textContent = `Show More (${rankings.length - currentDisplay} remaining)`;
+                loadMore.onclick = () => {
+                    currentDisplay = Math.min(currentDisplay + 20, rankings.length);
+                    renderRankings();
+                };
+                container.appendChild(loadMore);
+            }
+        }
+        
+        renderRankings();
+    </script>
+</body>
+</html>
